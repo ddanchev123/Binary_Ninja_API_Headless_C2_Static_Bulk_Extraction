@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence to findings model</title>
+  <desc id="desc">Evidence sources are normalized into indicators, then converted into C2 communication and exfiltration findings with scores.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .source { fill: #eef2ff; stroke: #4338ca; stroke-width: 2; rx: 10; }
+      .model { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 10; }
+      .finding { fill: #ecfdf5; stroke: #047857; stroke-width: 2; rx: 10; }
+      .score { fill: #fefce8; stroke: #a16207; stroke-width: 2; rx: 10; }
+      .title { font: 700 20px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+      .text { font: 15px Segoe UI, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 13px Segoe UI, Arial, sans-serif; fill: #475569; }
+      .line { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="540"/>
+  <text x="40" y="48" class="title">Evidence Normalization and Finding Derivation</text>
+
+  <rect x="60" y="92" width="210" height="80" class="source"/>
+  <text x="86" y="124" class="title">Raw Strings</text>
+  <text x="86" y="150" class="small">ASCII, UTF-16LE, decoded text</text>
+
+  <rect x="60" y="202" width="210" height="80" class="source"/>
+  <text x="86" y="234" class="title">Binary Ninja</text>
+  <text x="86" y="260" class="small">Imports, symbols, xrefs</text>
+
+  <rect x="60" y="312" width="210" height="80" class="source"/>
+  <text x="86" y="344" class="title">Function Context</text>
+  <text x="86" y="370" class="small">HLIL, MLIL, LLIL snippets</text>
+
+  <rect x="340" y="138" width="250" height="210" class="model"/>
+  <text x="372" y="174" class="title">Network Indicators</text>
+  <text x="372" y="206" class="text">URLs, domains, IPs</text>
+  <text x="372" y="232" class="text">Ports and URI paths</text>
+  <text x="372" y="258" class="text">HTTP methods/headers</text>
+  <text x="372" y="284" class="text">DNS markers</text>
+  <text x="372" y="310" class="text">Network API references</text>
+
+  <rect x="660" y="96" width="250" height="130" class="finding"/>
+  <text x="692" y="132" class="title">C2 Findings</text>
+  <text x="692" y="164" class="text">Endpoints and routes</text>
+  <text x="692" y="190" class="small">Beacon, DNS, transport, API evidence</text>
+
+  <rect x="660" y="280" width="250" height="130" class="finding"/>
+  <text x="692" y="316" class="title">Exfil Findings</text>
+  <text x="692" y="348" class="text">Upload and staging</text>
+  <text x="692" y="374" class="small">Source, archive, cloud, HTTP evidence</text>
+
+  <rect x="982" y="188" width="220" height="130" class="score"/>
+  <text x="1016" y="224" class="title">Scores</text>
+  <text x="1016" y="256" class="text">C2: 0-100</text>
+  <text x="1016" y="282" class="text">Exfil: 0-100</text>
+  <text x="1016" y="308" class="small">Overall = max category score</text>
+
+  <path d="M270 132 C300 132 310 178 340 190" class="line"/>
+  <path d="M270 242 H340" class="line"/>
+  <path d="M270 352 C300 352 310 308 340 296" class="line"/>
+  <path d="M590 210 C628 190 640 162 660 154" class="line"/>
+  <path d="M590 280 C628 304 640 332 660 346" class="line"/>
+  <path d="M910 160 C946 180 960 212 982 238" class="line"/>
+  <path d="M910 346 C946 328 960 292 982 270" class="line"/>
+
+  <text x="60" y="474" class="small">Finding confidence is heuristic and analyst-facing. It summarizes evidence strength; it does not replace manual validation.</text>
+</svg>

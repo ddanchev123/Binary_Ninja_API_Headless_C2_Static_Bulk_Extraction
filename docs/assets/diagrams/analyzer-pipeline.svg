@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Analyzer pipeline</title>
+  <desc id="desc">Static analysis pipeline from GUI inputs through isolated workers, Binary Ninja or byte fallback analysis, evidence extraction, scoring, and report output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 10; }
+      .accent { fill: #e0f2fe; stroke: #0369a1; }
+      .fallback { fill: #fff7ed; stroke: #c2410c; }
+      .output { fill: #ecfdf5; stroke: #047857; }
+      .title { font: 700 20px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+      .text { font: 15px Segoe UI, Arial, sans-serif; fill: #1e293b; }
+      .small { font: 13px Segoe UI, Arial, sans-serif; fill: #475569; }
+      .line { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .lane { fill: none; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="520"/>
+  <text x="40" y="48" class="title">Static C2 and Exfiltration Analysis Pipeline</text>
+  <rect x="32" y="78" width="1216" height="390" class="lane"/>
+
+  <rect x="64" y="150" width="170" height="120" class="box"/>
+  <text x="88" y="186" class="title">GUI Inputs</text>
+  <text x="88" y="216" class="text">Files or folders</text>
+  <text x="88" y="242" class="small">Recursive filtering</text>
+
+  <rect x="286" y="150" width="180" height="120" class="box"/>
+  <text x="313" y="186" class="title">Path Intake</text>
+  <text x="313" y="216" class="text">Deduplicate</text>
+  <text x="313" y="242" class="small">Extension allowlist</text>
+
+  <rect x="518" y="150" width="190" height="120" class="accent box"/>
+  <text x="548" y="186" class="title">Worker Process</text>
+  <text x="548" y="216" class="text">One sample</text>
+  <text x="548" y="242" class="small">Crash isolation</text>
+
+  <rect x="760" y="86" width="190" height="120" class="accent box"/>
+  <text x="790" y="122" class="title">Binary Ninja</text>
+  <text x="790" y="152" class="text">BinaryView facts</text>
+  <text x="790" y="178" class="small">Imports, strings, xrefs, IL</text>
+
+  <rect x="760" y="282" width="190" height="120" class="fallback box"/>
+  <text x="790" y="318" class="title">Byte Fallback</text>
+  <text x="790" y="348" class="text">Raw bytes</text>
+  <text x="790" y="374" class="small">Strings, sections, decoders</text>
+
+  <rect x="1002" y="150" width="190" height="120" class="box"/>
+  <text x="1028" y="186" class="title">Evidence Model</text>
+  <text x="1028" y="216" class="text">Indicators</text>
+  <text x="1028" y="242" class="small">Findings and scores</text>
+
+  <rect x="1002" y="326" width="190" height="92" class="output box"/>
+  <text x="1028" y="362" class="title">Reports</text>
+  <text x="1028" y="392" class="text">JSON, CSV, HTML</text>
+
+  <path d="M234 210 H286" class="line"/>
+  <path d="M466 210 H518" class="line"/>
+  <path d="M708 196 C730 170 742 150 760 146" class="line"/>
+  <path d="M708 224 C730 260 742 330 760 342" class="line"/>
+  <path d="M950 146 C976 160 990 180 1002 202" class="line"/>
+  <path d="M950 342 C976 316 990 260 1002 226" class="line"/>
+  <path d="M1097 270 V326" class="line"/>
+
+  <text x="64" y="448" class="small">Guardrail: analyzed binaries are not executed. Binary Ninja failures can degrade to byte-scan-only reports instead of stopping the GUI.</text>
+</svg>
